@@ -1,0 +1,7 @@
+{
+  "max_temperature": 40,
+  "min_pressure": 100,
+  "alert_threshold": 90,
+  "project": "MLang Demo",
+  "version": 3
+}

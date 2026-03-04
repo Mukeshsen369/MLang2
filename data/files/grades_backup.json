@@ -1,0 +1,32 @@
+[
+  {
+    "student": "Alice",
+    "score": 92,
+    "grade": "A"
+  },
+  {
+    "student": "Bob",
+    "score": 78,
+    "grade": "B+"
+  },
+  {
+    "student": "Charlie",
+    "score": 95,
+    "grade": "A+"
+  },
+  {
+    "student": "Diana",
+    "score": 61,
+    "grade": "D"
+  },
+  {
+    "student": "Eve",
+    "score": 88,
+    "grade": "B+"
+  },
+  {
+    "student": "Frank",
+    "score": 74,
+    "grade": "C+"
+  }
+]

@@ -1,0 +1,146 @@
+{
+  "rules": {
+    "rule_turn_on_fan": {
+      "name": "rule_turn_on_fan",
+      "watches": [
+        "temperature"
+      ],
+      "condition": {
+        "type": "COMPARISON",
+        "variable": "temperature",
+        "operator": ">",
+        "value": 30,
+        "resolved_from": null
+      },
+      "action": "turn on fan",
+      "trigger_type": "whenever",
+      "fired_count": 1,
+      "enabled": true
+    },
+    "rule_turn_on_heater": {
+      "name": "rule_turn_on_heater",
+      "watches": [
+        "temperature"
+      ],
+      "condition": {
+        "type": "COMPARISON",
+        "variable": "temperature",
+        "operator": "<",
+        "value": 10,
+        "resolved_from": null
+      },
+      "action": "turn on heater",
+      "trigger_type": "whenever",
+      "fired_count": 1,
+      "enabled": true
+    },
+    "rule_turn_off_fan": {
+      "name": "rule_turn_off_fan",
+      "watches": [
+        "temperature"
+      ],
+      "condition": {
+        "type": "AND",
+        "left": {
+          "type": "COMPARISON",
+          "variable": "temperature",
+          "operator": ">",
+          "value": 10,
+          "resolved_from": null
+        },
+        "right": {
+          "type": "COMPARISON",
+          "variable": "temperature",
+          "operator": "<",
+          "value": 35,
+          "resolved_from": null
+        }
+      },
+      "action": "turn off fan",
+      "trigger_type": "whenever",
+      "fired_count": 1,
+      "enabled": true
+    },
+    "rule_turn_on_critical_alert": {
+      "name": "rule_turn_on_critical_alert",
+      "watches": [
+        "alert_threshold"
+      ],
+      "condition": {
+        "type": "COMPARISON",
+        "variable": "alert_threshold",
+        "operator": ">",
+        "value": 95,
+        "resolved_from": null
+      },
+      "action": "turn on critical_alert",
+      "trigger_type": "whenever",
+      "fired_count": 1,
+      "enabled": true
+    },
+    "rule_turn_on_excellent": {
+      "name": "rule_turn_on_excellent",
+      "watches": [
+        "score"
+      ],
+      "condition": {
+        "type": "COMPARISON",
+        "variable": "score",
+        "operator": ">",
+        "value": 90,
+        "resolved_from": null
+      },
+      "action": "turn on excellent",
+      "trigger_type": "whenever",
+      "fired_count": 8,
+      "enabled": true
+    }
+  },
+  "events": {
+    "event_score_exceeds_100": {
+      "name": "event_score_exceeds_100",
+      "condition": {
+        "type": "COMPARISON",
+        "variable": "score",
+        "operator": ">",
+        "value": 100,
+        "resolved_from": null
+      },
+      "action": "turn on celebration",
+      "repeatable": true,
+      "last_state": false,
+      "fire_count": 1,
+      "enabled": true
+    },
+    "event_lives_reaches_0": {
+      "name": "event_lives_reaches_0",
+      "condition": {
+        "type": "COMPARISON",
+        "variable": "lives",
+        "operator": "==",
+        "value": 0,
+        "resolved_from": null
+      },
+      "action": "turn on game_over",
+      "repeatable": true,
+      "last_state": false,
+      "fire_count": 1,
+      "enabled": true
+    },
+    "event_fuel_goes_below_20": {
+      "name": "event_fuel_goes_below_20",
+      "condition": {
+        "type": "COMPARISON",
+        "variable": "fuel",
+        "operator": "<",
+        "value": 20,
+        "resolved_from": null
+      },
+      "action": "turn on low_fuel_warning",
+      "repeatable": true,
+      "last_state": false,
+      "fire_count": 1,
+      "enabled": true
+    }
+  }
+}

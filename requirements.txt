@@ -1,0 +1,5 @@
+numpy
+scipy
+sympy>=1.12
+flask>=3.0
+requests>=2.31
